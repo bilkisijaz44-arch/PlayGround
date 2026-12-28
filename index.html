@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#101619" />
+  <title>Pacific State — Open World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <div id="game"></div>
+  <div class="vignette"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">P</span><div><strong>PACIFIC STATE</strong><small>LOS SANTOS COUNTY · EST. 1987</small></div></div>
+    <div class="top-center"><span class="live-dot"></span><span id="districtLabel">DOWNTOWN</span><span class="separator">/</span><span id="clock">18:42</span></div>
+    <div class="profile"><span class="profile-icon" id="avatar">M</span><span><b id="characterName">MARCUS REED</b><small>THE CITY IS YOURS</small></span><span class="menu-icon">☰</span></div>
+  </header>
+  <div class="hud-left">
+    <div class="objective-card"><div class="eyebrow"><span class="target-icon">◈</span> CURRENT OBJECTIVE</div><strong id="objective">TAKE IN THE CITY</strong><p id="objectiveHint">Explore Los Santos. Your next move is yours.</p><div class="objective-line"><i></i></div></div>
+    <div class="wanted"><div class="wanted-label">WANTED</div><div class="stars" id="stars">☆ ☆ ☆ ☆ ☆</div></div>
+    <div class="buddy-chip" id="buddyChip"><span class="buddy-dot"></span><span><b>JULES</b><small>OUT IN THE CITY</small></span><button id="buddyBtn">CALL IN</button></div>
+  </div>
+  <div class="hud-right"><div class="map-wrap"><div class="map-top"><span>LOS SANTOS</span><span class="map-compass">N ↑</span></div><canvas id="minimap" width="220" height="220"></canvas><div class="map-bottom"><span><i class="map-dot"></i> YOU</span><span id="mapRegion">DOWNTOWN</span></div></div><div class="cash"><span>ACCOUNT BALANCE</span><b>$<i id="cash">24,850</i></b></div></div>
+  <div class="bottom-left"><div class="status-row"><div class="status-label">VITALS</div><div class="bar health"><i id="healthBar"></i></div><div class="bar armor"><i></i></div></div><div class="weapon"><span class="weapon-icon">⌁</span><span><b id="weaponName">UNARMED</b><small>BARE HANDS</small></span><span class="weapon-key">1</span></div></div>
+  <div class="bottom-center"><div class="control-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span></div><div class="control-hint"><kbd>SHIFT</kbd><span>SPRINT</span></div><div class="control-hint"><kbd>SPACE</kbd><span>JUMP</span></div><div class="control-hint"><kbd>E</kbd><span>ENTER VEHICLE</span></div><div class="control-hint"><kbd>Q</kbd><span>SWITCH</span></div></div>
+  <div class="bottom-right"><div class="speedometer" id="speedometer"><div class="speed-dial"><b id="speed">000</b><span>KM/H</span></div><i class="speed-glow"></i></div><div class="vehicle-label" id="vehicleLabel">VAPID DOMINATOR <small>SPORT · V8</small></div></div>
+  <div class="toast" id="toast"></div>
+  <div class="crosshair" id="crosshair">+</div>
+  <div class="mobile-controls"><div class="mobile-pad" id="mobilePad"><button data-key="w">▲</button><div><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div></div><div class="mobile-actions"><button data-action="switch">SWITCH</button><button data-action="enter">DRIVE</button><button data-action="jump">JUMP</button></div></div>
+  <div class="start-screen" id="startScreen"><div class="start-content"><div class="start-tag"><span></span> PACIFIC STATE ROLEPLAY</div><h1>THE CITY<br><em>NEVER</em> SLEEPS.</h1><p>Two lives. One city. Your story starts at sunset.</p><button id="startBtn">ENTER LOS SANTOS <span>↗</span></button><div class="start-foot">WASD TO MOVE <i>·</i> E TO DRIVE <i>·</i> Q TO SWITCH CHARACTERS</div></div><div class="start-side"><div class="side-line"></div><span>34°03' N&nbsp; 118°14' W</span><span class="side-vertical">PACIFIC COAST HIGHWAY</span></div></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
