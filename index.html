@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101619" />
+  <title>New York: After Hours</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="Playable New York city game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">NY<span>•</span></div><div><strong>AFTER HOURS</strong><small>NEW YORK CITY · 11:42 PM</small></div></div>
+      <div class="district"><span class="live-dot"></span><span id="district-name">MIDTOWN · MANHATTAN</span><small>FRIDAY / CLEAR</small></div>
+      <button class="icon-btn" id="map-toggle" aria-label="Toggle map">⌖</button>
+    </header>
+    <section class="mission-card glass">
+      <div class="eyebrow"><span class="gold-line"></span> ACTIVE OPPORTUNITY <span class="mission-id">#04</span></div>
+      <h1 id="mission-title">A favor for Frankie</h1>
+      <p id="mission-copy">Get to the waterfront before the midnight handoff.</p>
+      <div class="objective"><span class="objective-icon">↗</span><span id="objective-text">Reach the gold marker</span><span class="distance" id="objective-distance">0.8 mi</span></div>
+      <div class="mission-progress"><i></i></div>
+    </section>
+    <section class="character-card glass">
+      <div class="character-head"><div><div class="eyebrow">CREW · <span id="crew-count">01 / 03</span></div><h2 id="char-name">MARCUS REED</h2></div><div class="avatar" id="char-avatar">MR</div></div>
+      <div class="character-role" id="char-role">Wheelman <span>◆</span></div>
+      <div class="stat-row"><span>DRIVING</span><div class="stat-track"><i id="stat-driving"></i></div><b id="stat-driving-num">92</b></div>
+      <div class="stat-row"><span>FOCUS</span><div class="stat-track"><i id="stat-focus"></i></div><b id="stat-focus-num">68</b></div>
+      <div class="character-quote" id="char-quote">“The city tells you where to go. You just have to listen.”</div>
+      <div class="switch-hint"><span>Q</span> HOLD TO SWITCH <span class="key-sep">·</span> <b>1</b><b>2</b><b>3</b> QUICK SELECT</div>
+    </section>
+    <section class="wanted glass"><div class="wanted-label">NYPD RESPONSE <span id="wanted-level">CLEAR</span></div><div id="stars" class="stars">☆☆☆☆☆</div><div class="wanted-note" id="wanted-note">Keep it that way.</div></section>
+    <section class="speed-card glass" id="speed-card"><div class="speed-top"><span>VEHICLE</span><span id="vehicle-name">VAPOR GT</span></div><div class="speed-readout"><b id="speed-value">000</b><span>MPH</span></div><div class="speed-bottom"><span>GEAR <b id="gear-value">P</b></span><span>ENGINE <b class="engine-dot">●</b></span><span>GRIP <b id="grip-value">DRY</b></span></div><div class="speed-meter"><i id="speed-meter-fill"></i></div></section>
+    <section class="toast" id="toast"></section>
+    <aside class="minimap glass"><canvas id="mini-map" width="180" height="180"></canvas><div class="map-label">MANHATTAN <span>⌖</span></div><div class="map-legend"><i></i> YOU <i class="gold"></i> JOB</div></aside>
+    <footer class="bottom-hud"><div class="controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE / DRIVE</span><span><kbd>E</kbd> INTERACT</span><span><kbd>SPACE</kbd> BRAKE</span><span><kbd>Q</kbd> CREW</span><span><kbd>M</kbd> MAP</span></div><div class="cash"><small>AVAILABLE CASH</small><strong>$<span id="cash-value">12,450</span></strong></div></footer>
+    <div class="switch-wheel" id="switch-wheel"><div class="wheel-center">CREW<br/><small>SELECT</small></div><button data-char="0" class="wheel-option active"><b>MR</b><span>MARCUS</span></button><button data-char="1" class="wheel-option"><b>IA</b><span>IMANI</span></button><button data-char="2" class="wheel-option"><b>LV</b><span>LUCA</span></button></div>
+    <div class="map-overlay" id="map-overlay"><div class="map-panel glass"><div class="map-panel-top"><div><div class="eyebrow">CITY GUIDE</div><h2>New York, after dark.</h2></div><button id="close-map">×</button></div><div class="big-map"><canvas id="big-map-canvas" width="780" height="520"></canvas><div class="map-pin pin-player">YOU</div><div class="map-pin pin-job">✦</div></div><div class="map-locations"><span>⌖ MIDTOWN</span><span>◇ FINANCIAL DISTRICT</span><span>◉ CENTRAL PARK</span><span>↗ BROOKLYN BRIDGE</span></div></div></div>
+    <div class="start-screen" id="start-screen"><div class="start-backdrop"></div><div class="start-content"><div class="start-kicker">A CITY THAT NEVER CLOCKS OUT</div><h1>NEW YORK<br/><em>AFTER HOURS</em></h1><p>Three lives. One city. Your next move is the only thing that matters.</p><div class="start-meta"><span>MANHATTAN · BROOKLYN · QUEENS</span><span>OPEN WORLD / 3 PLAYABLE STORIES</span></div><button id="start-button">ENTER THE CITY <span>→</span></button><div class="start-foot">WASD TO MOVE · E TO INTERACT · Q TO SWITCH CREW</div></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
